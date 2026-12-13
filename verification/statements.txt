@@ -1,0 +1,241 @@
+Rainbow.mass.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V)
+  (B : Finset C) : ℕ
+Rainbow.Matches {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) : Prop
+Rainbow.Graph.Copy.{u_1, u_2, u_3} {W : Type u_1} {V : Type u_2} {C : Type u_3} (c : V → V → C) (X : Finset W)
+  (G : W → W → Prop) : Prop
+Rainbow.Graph.Universal.{u_1} {W : Type u_1} (X : Finset W) (G : W → W → Prop) (k N : ℕ) : Prop
+Rainbow.ChainRate.loose (m x y : ℕ) : Prop
+Rainbow.Long.Inside.{u_1, u_2} {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (m : ℕ) : Prop
+Rainbow.Possible (m k n t : ℕ) : Prop
+Rainbow.deletion (m k n : ℕ) : ℕ
+Rainbow.threshold (m k : ℕ) : ℕ
+Rainbow.Long.budget (r i : ℕ) : ℕ
+Rainbow.Long.allowance (r : ℕ) : ℕ
+Rainbow.Long.scale (L R i : ℕ) : ℕ
+Rainbow.Long.amount (L R r j : ℕ) : ℕ
+Rainbow.Long.coefficient (r : ℕ) : ℕ
+Rainbow.Long.factor (r : ℕ) : ℕ
+Rainbow.span (r : ℕ) : ℕ
+Rainbow.entry (r : ℕ) : ℕ
+Rainbow.loss (r : ℕ) : ℕ
+Rainbow.Cascade.power (r : ℕ) : ℝ
+Rainbow.Cascade.targets {m : ℕ} (hm : 0 < m) :
+  (Finset.range (2 * m + 1)).card = 2 * m + 1 ∧
+    (∀ i ∈ Finset.range 3, ∀ j ∈ Finset.range 3, i ≠ j → Rainbow.ChainRate.loose m i j) ∧
+      Rainbow.Cascade.AtMost m 2 ∧ ¬Rainbow.Cascade.AtMost m 1
+Rainbow.Long.ReadyAt.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (r : ℕ) (c : V → V → C)
+  (S : Finset V) (v : V) (E : Finset V) (G : Finset C) (i : ℕ) : Prop
+Rainbow.Long.Port.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (q : ℕ) (c : V → V → C)
+  (S : Finset V) (v w : V) (i : C) : Prop
+Rainbow.Long.Short.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (r : ℕ) (c : V → V → C)
+  (S : Finset V) : Prop
+Rainbow.Long.profile.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r : ℕ} (hr : 2 ≤ r) (sc : ∀ (u v : V), c u v = c v u) (bad : Rainbow.Long.Short r c S) :
+  Nonempty (Rainbow.Long.Profile r c S)
+Rainbow.Long.Profile.gate.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r : ℕ} (p : Rainbow.Long.Profile r c S) :
+  ∃ (f : V → Finset C), (∀ (v : V), (f v).card ≤ Rainbow.Long.allowance r) ∧ Rainbow.Long.Gate c S p.ht f
+Rainbow.Long.nearRaise.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {v z : V} {r : ℕ} {p : Rainbow.Long.Profile r c S} (sc : ∀ (u v : V), c u v = c v u) (zs : z ∈ S)
+  (a : Rainbow.Long.Near p z v) (eq : p.ht z = p.ht v) : Rainbow.Long.Raised p z v
+Rainbow.Long.blockRaise.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S X : Finset V}
+  {F : Finset C} {c : V → V → C} {v w z : V} {r : ℕ} {p : Rainbow.Long.Profile r c S} {l : C}
+  (a : Rainbow.Long.Near p z v) (b : Rainbow.Long.Near p z w) (step : p.ht v + 1 = p.ht w)
+  (s : Rainbow.Long.Raised p z v) (t : ¬Rainbow.Long.Raised p z w) (h : Rainbow.Long.Barrier p z w X F) (v0 : v ∉ X)
+  (k : Rainbow.Long.Port (Rainbow.Long.allowance r) c S w v l) (out : l ∉ p.F z) : l ∈ F
+Rainbow.Long.protectedIndices.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {z : V} {r : ℕ} (p : Rainbow.Long.Profile r c S) (sc : ∀ (u v : V), c u v = c v u)
+  (bad : Rainbow.Long.Short r c S) (zs : z ∈ S) (pos : 0 < p.ht z) :
+  (∀ (v : V), Rainbow.Long.Near p z v → 0 < Rainbow.Long.index p z v ∧ Rainbow.Long.index p z v < r) ∧
+    ∃ (U : V → Finset V) (F : V → Finset C),
+      (∀ (v : V), (U v).card ≤ Rainbow.Long.allowance r) ∧
+        (∀ (v : V), (F v).card ≤ Rainbow.Long.allowance r) ∧
+          ∀ (v w : V),
+            Rainbow.Long.Near p z v →
+              Rainbow.Long.Near p z w →
+                Rainbow.Long.index p z v = Rainbow.Long.index p z w →
+                  v ∉ U w → w ∉ U v → ∀ (l : C), Rainbow.Long.Port (Rainbow.Long.allowance r) c S v w l → l ∈ F v ∩ F w
+Rainbow.Long.rowBound.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {B : Finset C} {c : V → V → C} {b A d q t L : ℕ} {f : V → Finset C} {ρ : V → ℕ} (H : Rainbow.Caps c S B b A)
+  (h : Rainbow.Long.Gate c S ρ f) (rk : ∀ v ∈ S, ρ v < q) (size : ∀ (v : V), (f v).card ≤ q) (bd : b ≤ d) (tp : 0 < t)
+  (lim : S.card * A * t ≤ (d * b) ^ 2) (bal : A * d ≤ t * (d * b))
+  (sq : ∃ (p : ℕ), b ≤ p ∧ p ^ 2 ≤ d * b ∧ S.card ^ 2 * b ≤ p ^ 4) (cp : 1 ≤ L) :
+  Rainbow.mass c S B ≤
+    Rainbow.Long.cost q L * (d * b) + 2 * ∑ x ∈ Rainbow.Long.high c S B (L * d), (Rainbow.nbr c S B x).card
+Rainbow.Long.anchor.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S T : Finset V}
+  {D : Finset C} {c : V → V → C} {b A d q a t L : ℕ} {f : V → Finset C} {ρ : V → ℕ} (K : Rainbow.Caps c S D d A)
+  (h : Rainbow.Long.Gate c S ρ f) (rk : ∀ v ∈ S, ρ v < q) (size : ∀ (v : V), (f v).card ≤ q)
+  (tiny : ∀ i ∈ D, Rainbow.mass c S {i} ≤ 2 * a) (bd : d ≤ b) (tp : 0 < t) (lim : S.card * A * t ≤ (b * d) ^ 2)
+  (bal : A * b ≤ t * (b * d)) (sq : ∃ (p : ℕ), d ≤ p ∧ p ^ 2 ≤ b * d ∧ S.card ^ 2 * d ≤ p ^ 4)
+  (cut : 100 * Rainbow.Long.block q ≤ L) (cp : 1 ≤ L) (ts : T ⊆ S)
+  (big : Rainbow.Long.cost q L * (b * d) + 4 * (T.card * (q * a)) < Rainbow.mass c S D) :
+  ∃ (z : V) (Y : Finset V), Rainbow.Long.Fans q c S D z Y d ∧ ∀ y ∈ Y, y ∉ T
+Rainbow.Long.matched.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S X Y : Finset V}
+  {B D : Finset C} {c : V → V → C} {b A q a t : ℕ} {U : V → Finset V} {f : V → Finset C} (H : Rainbow.Caps c S B b A)
+  (K : Rainbow.Caps c S D b A) (tiny : ∀ i ∈ D, Rainbow.mass c S {i} ≤ 2 * a) (ap : 0 < a) (tp : 0 < t) (ar : A ≤ t * a)
+  (budget : A ≤ a * b) (xs : X ⊆ S) (ys : Y ⊆ S) (us : ∀ (v : V), (U v).card ≤ q) (size : ∀ (v : V), (f v).card ≤ q)
+  (hold : ∀ v ∈ X, ∀ w ∈ Y, v ∉ U w → w ∉ U v → ∀ (i : C), Rainbow.Long.Port q c S v w i → i ∈ f v ∩ f w)
+  (wide : ∀ w ∈ Y, Rainbow.Long.width q * b < (Rainbow.nbr c S B w).card)
+  (large : ∀ v ∈ X, 4 * Rainbow.Long.block q * b < (Rainbow.nbr c S D v).card) (nx : Rainbow.Long.demand q * t ≤ X.card)
+  (ny : Rainbow.Long.demand q * a ≤ Y.card) : False
+Rainbow.Long.conflict.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {b A d a r : ℕ} (hr : 2 ≤ r) (ap : 0 < a) (ad : A ≤ a * d) (db : d ≤ b) (B : ℕ → Finset C)
+  (u t : ℕ → ℕ) (cap : ∀ j < r, Rainbow.Caps c S (B j) b A) (small : ∀ j < r, ∀ l ∈ B j, Rainbow.mass c S {l} ≤ 2 * u j)
+  (at' : ∀ j < r, a ≤ t j) (up : ∀ j < r, a ≤ u j) (product : ∀ j < r, A ≤ t j * u j)
+  (spacing : ∀ (i j : ℕ), i < j → j < r → u i ≤ t j) (P : V → Prop) (ι : V → ℕ) (U : V → Finset V) (F : V → Finset C)
+  (us : ∀ (v : V), (U v).card ≤ Rainbow.Long.allowance r) (fs : ∀ (v : V), (F v).card ≤ Rainbow.Long.allowance r)
+  (hold :
+    ∀ (v w : V),
+      P v →
+        P w →
+          ι v = ι w →
+            v ∉ U w → w ∉ U v → ∀ (l : C), Rainbow.Long.Port (Rainbow.Long.allowance r) c S v w l → l ∈ F v ∩ F w)
+  (each :
+    ∀ j < r,
+      ∃ (h : ℕ),
+        0 < h ∧
+          h < r ∧
+            ∃ X ⊆ Rainbow.Long.teams c S r b B j,
+              Rainbow.Long.demand (Rainbow.Long.allowance r) * t j ≤ X.card ∧ ∀ v ∈ X, P v ∧ ι v = h) :
+  False
+Rainbow.Long.populations.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S Y : Finset V}
+  {D : Finset C} {c : V → V → C} {z : V} {b A d a r : ℕ} (hr : 2 ≤ r) (p : Rainbow.Long.Profile r c S)
+  (bad : Rainbow.Long.Short r c S) (K : Rainbow.Caps c S D d A)
+  (g : Rainbow.Long.Fans (Rainbow.Long.allowance r) c S D z Y d) (tiny : ∀ l ∈ D, Rainbow.mass c S {l} ≤ 2 * a)
+  (ad : A ≤ a * d) (ap : 0 < a) (db : d ≤ b) (B : ℕ → Finset C) (u t : ℕ → ℕ)
+  (cap : ∀ j < r, Rainbow.Caps c S (B j) b A) (small : ∀ j < r, ∀ l ∈ B j, Rainbow.mass c S {l} ≤ 2 * u j)
+  (at' : ∀ j < r, a ≤ t j) (up : ∀ j < r, a ≤ u j) (product : ∀ j < r, A ≤ t j * u j)
+  (spacing : ∀ (i j : ℕ), i < j → j < r → u i ≤ t j)
+  (outside : ∀ y ∈ Y, ∀ j < r, (Rainbow.nbr c S (B j) y).card ≤ Rainbow.Long.cutoff (Rainbow.Long.allowance r) * b)
+  (many :
+    ∀ j < r,
+      Rainbow.Long.need r * t j ≤
+        (Rainbow.Long.high c S (B j) (4 * Rainbow.Long.cutoff (Rainbow.Long.allowance r) * b)).card) :
+  False
+Rainbow.Long.evenPop.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {b A d a r : ℕ} (hr : 2 ≤ r) (p : Rainbow.Long.Profile r c S) (sc : ∀ (u v : V), c u v = c v u)
+  (bad : ∀ (n : ℕ) (v w : V) (T : Finset V) (P : Finset C), Rainbow.Long.Run c S n v w T P → n < 2 * r) (ad : A ≤ a * d)
+  (ap : 0 < a) (db : d ≤ b) (B : ℕ → Finset C) (u t : ℕ → ℕ) (cap : ∀ j < r, Rainbow.Caps c S (B j) b A)
+  (small : ∀ j < r, ∀ l ∈ B j, Rainbow.mass c S {l} ≤ 2 * u j) (at' : ∀ j < r, a ≤ t j) (up : ∀ j < r, a ≤ u j)
+  (product : ∀ j < r, A ≤ t j * u j) (spacing : ∀ (i j : ℕ), i < j → j < r → u i ≤ t j)
+  (many :
+    ∀ j < r,
+      Rainbow.Long.need r * t j ≤
+        (Rainbow.Long.high c S (B j) (4 * Rainbow.Long.cutoff (Rainbow.Long.allowance r) * b)).card) :
+  False
+Rainbow.Long.hierarchy.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r L R : ℕ} (hr : 2 ≤ r) (pl : 1 ≤ L) (pr : 1 ≤ R) (sn : S.card ≤ Rainbow.Long.scale L R (4 * r + 4))
+  (sc : ∀ (u v : V), c u v = c v u) (all : ∀ (l : C), Rainbow.mass c S {l} ≤ 2 * Rainbow.Long.scale L R (4 * r + 6))
+  (B : ℕ → Finset C) (small : ∀ j ≤ r, ∀ l ∈ B j, Rainbow.mass c S {l} ≤ 2 * Rainbow.Long.amount L R r j)
+  (upper :
+    ∀ j ≤ r,
+      Rainbow.mass c S (B j) ≤
+        2 * ((Rainbow.Long.coefficient r + 1) * Rainbow.Long.scale L R (4 * r + 2) * Rainbow.Long.amount L R r j))
+  {e : ℕ} (he : e ≤ 1)
+  (mu :
+    ∀ j ≤ r,
+      e ≤ j →
+        2 * (Rainbow.Long.coefficient r * Rainbow.Long.scale L R (4 * r + 2) * Rainbow.Long.amount L R r j) ≤
+          Rainbow.mass c S (B j))
+  (m : ℕ) : m ≤ 2 * r + 1 - e → Rainbow.Long.Inside c S m
+Rainbow.Long.fundAll {k n m s : ℕ} (a : ℕ → ℕ) (hk : 1 ≤ k) (hn : 2 * k ≤ n) (h : 2 * (s * m) ≤ k)
+  (cap : ∀ j < s, a j ≤ k) :
+  ∃ (e : Fin k → ℕ) (B : ℕ → Finset (Fin k)),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∀ (i : Fin k), e i ≤ n ^ 2 / k + 1) ∧ Rainbow.Long.Separated s B ∧ ∀ j < s, (B j).card = m ∧ ∀ l ∈ B j, e l = a j
+Rainbow.Long.force {k n r R L : ℕ} (hr : 2 ≤ r) (pl : 1 ≤ L) (pr : 1 ≤ R)
+  (kr : Rainbow.Long.factor r * Rainbow.Long.scale L R (4 * r + 2) ≤ k) (nk : 2 * k ≤ n)
+  (sn : n ≤ Rainbow.Long.scale L R (4 * r + 4)) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches e c →
+            ∀ j ≤ 1,
+              ∀ (S : Finset (Fin n)),
+                n - S.card ≤ Rainbow.Long.scale L R (2 * r + 2 * j) → ∀ m ≤ 2 * r + 1 - j, Rainbow.Long.Inside c S m
+Rainbow.fillOutside {k n : ℕ} (hk : 1 ≤ k) (S : Finset (Fin n)) (c : Fin n → Fin n → Fin k)
+  (sc : ∀ (x y : Fin n), c x y = c y x) (f g e : Fin k → ℕ) (paid : ∀ (i : Fin k), Rainbow.mass c S {i} = 2 * f i)
+  (rest : S.card.choose 2 + ∑ i : Fin k, g i = n.choose 2) (total : ∀ (i : Fin k), e i = f i + g i) :
+  ∃ (d : Fin n → Fin n → Fin k), Rainbow.Matches e d ∧ ∀ x ∈ S, ∀ y ∈ S, d x y = c x y
+Rainbow.Cascade.avoid.{u_1, u_2} {V : Type u_1} {C : Type u_2} {Y : Finset V} {c : V → V → C} {j : C} {p q : V → C}
+  {m r : ℕ} {a : V → ℕ} {w : ℕ → ℕ} {S : Finset V} (h : Rainbow.Cascade.Bands c S Y w 0 a j q p) (mono : Monotone w)
+  (all : ∀ y ∈ Y, a y < w r) (hm : 2 * r + 3 ≤ m) : ¬Rainbow.Long.Inside c S m
+Rainbow.Cascade.payCore {k x N h : ℕ} {w : ℕ → ℕ} {D : ℕ} (hk : 1 ≤ k) (bn : 4 * k ≤ N) (nx : N ≤ x)
+  (start : k * w 0 ≤ D) (pos : ∀ (i : ℕ), 0 < w i) (mono : Monotone w) (ratio : ∀ (i : ℕ), k * w (i + 1) ≤ N * w i)
+  (big : k * k ≤ x * w h) (e : Rainbow.Cuts.Money k)
+  (sum : ∑ i : Fin k, e i = Rainbow.Cuts.edges (w h + (x + h * N)) + D) :
+  ∃ (f : Rainbow.Cuts.Money k) (g : Rainbow.Cuts.Money k),
+    Rainbow.Cascade.Ledger w (w h) 0 0 (w 0) (x + h * N) f ∧ ∑ i : Fin k, g i = D ∧ ∀ (i : Fin k), e i = f i + g i
+Rainbow.clearing {n k h t : ℕ} {e : Fin k → ℕ} (hk : 1 ≤ k) (he : ∑ i : Fin k, e i = n.choose 2) {w : ℕ → ℕ} {X N D : ℕ}
+  (bn : 4 * k ≤ N) (nx : N ≤ X) (start : k * w 0 ≤ D) (pos : ∀ (i : ℕ), 0 < w i) (mono : Monotone w)
+  (ratio : ∀ (i : ℕ), k * w (i + 1) ≤ N * w i) (big : k * k ≤ X * w h) (len : w h + (X + h * N) + t = n)
+  (area : Rainbow.Cuts.edges (w h + (X + h * N)) + D = n.choose 2) :
+  ∃ (c : Fin n → Fin n → Fin k),
+    Rainbow.Matches e c ∧ ∃ (S : Finset (Fin n)), n - S.card = t ∧ ∀ m ≥ 2 * h + 3, ¬Rainbow.Long.Inside c S m
+Rainbow.deletionLeast {k : ℕ} (m n : ℕ) (hk : 1 ≤ k) :
+  IsLeast {t : ℕ | Rainbow.Possible m k n t} (Rainbow.deletion m k n)
+Rainbow.clearUpper {m n k r h x : ℕ} (hk : 1 ≤ k) (xp : 1 ≤ x) (hr : h ≤ r) (small : x ^ (h + 2) ≤ k)
+  (fit : Rainbow.span r * k * x ≤ n) (hm : 2 * h + 3 ≤ m) : Rainbow.deletion m k n * x ^ (h + 2) ≤ 2 * k
+Rainbow.selectScale {r k n x : ℕ} (xp : 1 ≤ x) (large : Rainbow.entry r * x ^ (2 * r + 1) ≤ k)
+  (fit : n ≤ 2 * Rainbow.span r * k * x) :
+  ∃ (L : ℕ) (R : ℕ),
+    1 ≤ L ∧
+      1 ≤ R ∧
+        Rainbow.Long.factor r * Rainbow.Long.scale L R (4 * r + 2) ≤ k ∧
+          n ≤ Rainbow.Long.scale L R (4 * r + 4) ∧
+            ∀ j ≤ 1, k ≤ Rainbow.loss r * (Rainbow.Long.scale L R (2 * r + 2 * j) * x ^ (r + 1 - j))
+Rainbow.simultaneous {r k n x : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x) (large : Rainbow.entry r * x ^ (2 * r + 1) ≤ k)
+  (lo : Rainbow.span r * k * x ≤ n) (hi : n ≤ 2 * Rainbow.span r * k * x) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches e c →
+            ∀ j ≤ 1,
+              ∀ (S : Finset (Fin n)),
+                Rainbow.loss r * ((n - S.card) * x ^ (r + 1 - j)) ≤ k → ∀ m ≤ 2 * r + 1 - j, Rainbow.Long.Inside c S m
+Rainbow.windowLaw {r k n x j : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x) (large : Rainbow.entry r * x ^ (2 * r + 1) ≤ k)
+  (lo : Rainbow.span r * k * x ≤ n) (hi : n ≤ 2 * Rainbow.span r * k * x) (hj : j ≤ 1) :
+  k < Rainbow.loss r * (Rainbow.deletion (2 * r + 1 - j) k n * x ^ (r + 1 - j)) ∧
+    Rainbow.deletion (2 * r + 1 - j) k n * x ^ (r + 1 - j) ≤ 2 * k
+Rainbow.splitPair {r k n x : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x) (large : Rainbow.entry r * x ^ (2 * r + 1) ≤ k)
+  (lo : Rainbow.span r * k * x ≤ n) (hi : n ≤ 2 * Rainbow.span r * k * x) :
+  x * Rainbow.deletion (2 * r + 1) k n < 2 * Rainbow.loss r * Rainbow.deletion (2 * r) k n ∧
+    Rainbow.deletion (2 * r) k n < 2 * Rainbow.loss r * x * Rainbow.deletion (2 * r + 1) k n
+Rainbow.intervalLaw {r k n j : ℕ} (hr : 2 ≤ r) (hk : 1 ≤ k) (lo : Rainbow.span r * k ≤ n)
+  (hi : Rainbow.entry r * n ^ (2 * r + 1) ≤ k * (Rainbow.span r * k) ^ (2 * r + 1)) (hj : j ≤ 1) :
+  k ^ (r + 1 - j + 1) < Rainbow.loss r * (Rainbow.deletion (2 * r + 1 - j) k n * n ^ (r + 1 - j)) ∧
+    Rainbow.deletion (2 * r + 1 - j) k n * n ^ (r + 1 - j) ≤
+      2 * (2 * Rainbow.span r) ^ (r + 1 - j) * k ^ (r + 1 - j + 1)
+Rainbow.criticalSplit {r : ℕ} (hr : 2 ≤ r) (M : ℕ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ (n : ℕ),
+      ↑k ^ Rainbow.Cascade.power r ≤ 2 * ↑(Rainbow.entry r) * ↑n ∧
+        ↑n ≤ ↑(Rainbow.span r) * ↑k ^ Rainbow.Cascade.power r ∧
+          0 < Rainbow.deletion (2 * r + 1) k n ∧ M * Rainbow.deletion (2 * r + 1) k n < Rainbow.deletion (2 * r) k n
+Rainbow.leastThreshold {m k : ℕ} (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a}
+    (Rainbow.threshold m k)
+Rainbow.upperThreshold {k m r : ℕ} (hr : 2 ≤ r) (len : 2 * r ≤ m) (hk : 1 ≤ k) :
+  ↑(Rainbow.threshold m k) ≤ (16 * ↑r + 11) * ↑k ^ Rainbow.Cascade.power r
+Rainbow.lowerThreshold {k m r : ℕ} (hr : 2 ≤ r) (hm : 1 ≤ m) (len : m ≤ 2 * r + 1)
+  (big : Rainbow.entry r ^ (2 * r + 1) ≤ k) :
+  ↑k ^ Rainbow.Cascade.power r / (2 * ↑(Rainbow.entry r)) < ↑(Rainbow.threshold m k)
+Rainbow.paired {k m r : ℕ} (hr : 2 ≤ r) (lo : 2 * r ≤ m) (hi : m ≤ 2 * r + 1)
+  (big : Rainbow.entry r ^ (2 * r + 1) ≤ k) :
+  IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a}
+      (Rainbow.threshold m k) ∧
+    ↑k ^ (1 + 1 / (2 * ↑r + 1)) / (2 * ↑(Rainbow.entry r)) < ↑(Rainbow.threshold m k) ∧
+      ↑(Rainbow.threshold m k) ≤ (16 * ↑r + 11) * ↑k ^ (1 + 1 / (2 * ↑r + 1))
+Rainbow.everyDepth {m : ℕ} (hm : 1 ≤ m) :
+  ∃ (ε : ℝ) (c : ℝ),
+    0 < ε ∧
+      0 < c ∧
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a}
+              (Rainbow.threshold m k) ∧
+            c * ↑k ^ (1 + ε) < ↑(Rainbow.threshold m k)
+Rainbow.strictSeparation {m r s l : ℕ} (hr : 2 ≤ r) (rs : r < s) (hm : 1 ≤ m) (hi : m ≤ 2 * r + 1) (ll : 2 * s ≤ l) :
+  Filter.Tendsto (fun (k : ℕ) => ↑(Rainbow.threshold l k) / ↑(Rainbow.threshold m k)) Filter.atTop (nhds 0)
+Rainbow.Cascade.vanishing : Filter.Tendsto (fun (r : ℕ) => 1 / (2 * ↑r + 1)) Filter.atTop (nhds 0)

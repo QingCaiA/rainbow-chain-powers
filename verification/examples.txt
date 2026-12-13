@@ -1,0 +1,10 @@
+r= 2  lengths  4,  5  30 tests passed
+r= 3  lengths  6,  7  30 tests passed
+r= 4  lengths  8,  9  30 tests passed
+r= 5  lengths 10, 11  30 tests passed
+r= 7  lengths 14, 15  30 tests passed
+r=10  lengths 20, 21  30 tests passed
+r=16  lengths 32, 33  30 tests passed
+r=32  lengths 64, 65  30 tests passed
+PASS 240 input tuples, 2610 applications of the row inequalities
+The script checks arithmetic only. No search over colourings.
